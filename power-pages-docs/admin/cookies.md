@@ -4,8 +4,9 @@ description: Learn about cookies used by Power Pages.
 author: nageshbhat-msft
 
 ms.topic: concept-article
+ai-usage: ai-assisted
 ms.custom: 
-ms.date: 01/05/2026
+ms.date: 11/27/2026
 ms.subservice: 
 ms.author: nabha
 ms.reviewer: smurkute
@@ -24,6 +25,7 @@ Power Pages use cookies that are required for the website to function properly. 
 | - | - | - |
 | __RequestVerificationToken | Security cookie used by the [ASP.NET anti-forgery](/dotnet/api/system.web.helpers.antiforgeryconfig.cookiename) system to validate that requests are genuine and not forged. Protects against Cross-Site Request Forgery (CSRF) attacks. | Session |
 | .AspNet.ApplicationCookie | Authentication cookie that maintains the user’s sign-in session across pages. Ensures users remain signed in during navigation. [Configure authentication](../security/authentication/configure-site.md) can be used to change session expiry time span. | Session |
+| `.AspNet.PKCE.{ProviderName}` | Stores the code verifier when [PKCE is enabled for an OpenID Connect provider](../security/authentication/openid-provider.md#configure-pkce). Uses the `Secure` and `HttpOnly` attributes. Power Pages deletes the cookie after retrieving the verifier for the token request. | 600 seconds (10 minutes) by default. Configure with `Authentication/OpenIdConnect/{ProviderName}/PKCE/CookieExpireSeconds`. |
 | adx-notification | Temporarily stores short success or alert messages (for example, “Form submitted successfully”) after user actions such as form submission. Ensures feedback messages are displayed correctly after redirects. | Session |
 | ARRAffinity<br />ARRAffinitySameSite | Azure Infrastructure cookie to route a user’s session consistently to the same server. Prevents session interruptions and ensures reliability. You see either the  ARRAffinity or ARRAffinitySameSite cookie depending on your browser. | Session |
 | ContextLanguageCode | Stores the user’s default language preference for browsing the site. Ensures consistent display of pages in the selected language. | Session |

@@ -1,8 +1,9 @@
 ---
 title: FAQs about using OpenID Connect in Power Pages
 description: Get answers to frequently asked questions about using OpenID Connect providers for authentication on sites you create with Microsoft Power Pages.
-ms.date: 09/21/2026
+ms.date: 11/27/2026
 ms.topic: faq
+ai-usage: ai-assisted
 author: shwetamurkute
 ms.author: bipuldeora
 ms.reviewer: smurkute
@@ -35,6 +36,12 @@ If your identity provider doesn't provide an autodiscovery document, you can cre
 ## Does Power Pages support custom scope parameters in authentication requests?
 
 Custom scope parameters can be specified using the **Scope** setting in your provider configuration.
+
+## Does Power Pages support PKCE?
+
+Yes. Power Pages supports Proof Key for Code Exchange (PKCE) with the `S256` code challenge method for the authorization code flow only. Set **Response type** to `code`, **Response mode** to `query`, and the `Authentication/OpenIdConnect/{ProviderName}/PKCEEnabled` site setting to `true`. PKCE is disabled by default and isn't supported for implicit or hybrid flows.
+
+Power Pages stores the code verifier in a temporary `.AspNet.PKCE.{ProviderName}` cookie. The cookie must remain available until the token exchange; otherwise, authentication fails. Its default lifetime is 600 seconds (10 minutes). Learn how to [configure PKCE and its cookie settings](openid-provider.md#configure-pkce).
 
 ## Why is the username in a contact or external identity record in Dataverse different from what the user entered on the sign-in page?
 
