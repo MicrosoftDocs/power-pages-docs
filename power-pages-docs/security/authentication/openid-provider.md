@@ -1,8 +1,9 @@
 ---
 title: Set up an OpenID Connect provider
 description: Learn how to set up an OpenID Connect provider for use with sites you create with Microsoft Power Pages.
-ms.date: 09/20/2026
+ms.date: 11/27/2026
 ms.topic: how-to
+ai-usage: ai-assisted
 author: shwetamurkute
 ms.author: bipuldeora
 ms.reviewer: smurkute
@@ -28,6 +29,7 @@ Power Pages has built-in support for OpenID Connect providers [Microsoft Entra E
 - Authorization code
   - Power Pages uses the *client_secret_post* method to communicate with the identity server's token endpoint.
   - Power Pages also supports the *private_key_jwt* method to authenticate with the token endpoint. Learn more in [Configure *private_key_jwt*](#configure-private_key_jwt).
+  - Power Pages supports Proof Key for Code Exchange (PKCE) only when **Response type** is `code`. Learn more in [Configure PKCE](#configure-pkce).
 - Hybrid (restricted support)
   - Power Pages requires *id_token* to be present in the response, so *response_type* = *code token* isn't supported.
   - The hybrid flow in Power Pages follows the same flow as implicit grant, and uses *id_token* to directly sign in users.
@@ -148,6 +150,26 @@ The additional settings give you finer control over how users authenticate with 
 
 > [!NOTE]
 > The *UI_Locales* request parameter is sent automatically in the authentication request and is set to the language selected on the portal.
+
+## Configure PKCE
+
+Proof Key for Code Exchange (PKCE) helps protect authorization codes from interception. Power Pages sends a code challenge to the identity provider in the authorization request and a corresponding code verifier when it exchanges the authorization code for tokens. Power Pages uses the `S256` code challenge method.
+
+PKCE is supported only for the authorization code flow, with **Response type** set to `code`. It isn't supported for implicit or hybrid flows, including `code id_token`. Your identity provider must support PKCE with `S256`. PKCE doesn't replace the provider's client authentication requirements.
+
+1. In your OpenID Connect provider configuration, set **Response type** to `code` and **Response mode** to `query`.
+
+2. Determine the provider name used in site settings. In the [Portal Management app](../../configure/portal-management-app.md), open **Site Settings** and find an existing setting for the provider, such as `Authentication/OpenIdConnect/OpenId_1/ClientId`. In this example, the provider name is `OpenId_1`. This internal identifier might differ from the display name on the sign-in page.
+
+3. Create a [site setting](../../configure/configure-site-settings.md) named `Authentication/OpenIdConnect/{ProviderName}/PKCEEnabled` and set its value to `true`. Replace `{ProviderName}` with the internal provider name, using the same capitalization as the existing settings.
+
+For a provider already configured to use the authorization code flow, setting `PKCEEnabled` to `true` is sufficient. The cookie settings are optional.
+
+| Site setting | Values | Default | Description |
+| --- | --- | --- | --- |
+| `Authentication/OpenIdConnect/{ProviderName}/PKCEEnabled` | `true` or `false` | `false` | Enables PKCE for the provider's authorization code flow. |
+| `Authentication/OpenIdConnect/{ProviderName}/PKCE/CookieSameSite` | `None`, `Lax`, or `Strict` | `None` | Sets the `SameSite` attribute of the PKCE cookie. |
+| `Authentication/OpenIdConnect/{ProviderName}/PKCE/CookieExpireSeconds` | A positive integer, in seconds. | `600` (10 minutes) | Sets how long the PKCE cookie remains valid while the user completes authentication. Values of zero or less use the default of 600 seconds. |
 
 ## Other authorization parameters
 

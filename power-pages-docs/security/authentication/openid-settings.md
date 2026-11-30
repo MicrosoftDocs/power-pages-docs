@@ -114,9 +114,11 @@ Return to the Power Pages **Configure identity provider** page you left earlier 
 
 - **Response type**: Select `code id_token`.
 
+    To use PKCE, select `code` instead and set **Response mode** to `query`. Then [configure PKCE](openid-provider.md#configure-pkce) for the provider. PKCE isn't supported with `code id_token`.
+
 - **Client secret**: Paste the client secret from the application [you created](#create-an-app-registration-in-azure). This setting is required if the response type is `code`.
 
-- **Response mode**: Select `form_post`.
+- **Response mode**: Select `form_post`, or `query` if you're using PKCE with **Response type** set to `code`.
 
 - **External logout**: This setting controls whether your site uses federated sign-out. With federated sign-out, when users sign out of an application or site, they're also signed out of all applications and sites that use the same identity provider. Turn it on to redirect users to the federated sign-out experience when they sign out of your website. Turn it off to sign users out of your website only.
 
