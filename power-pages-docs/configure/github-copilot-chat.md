@@ -3,7 +3,7 @@ title: Use @powerpages within GitHub Copilot Chat for Visual Studio Code (previe
 description: Boost productivity without leaving your coding environment using GitHub Copilot Chat for seamless Power Pages coding assistance in Visual Studio Code.
 author: neerajnandwana-msft
 ms.topic: how-to
-ms.date: 04/29/2026
+ms.date: 12/02/2026
 ms.subservice:
 ms.author: nenandw
 ms.reviewer: smurkute
@@ -20,6 +20,9 @@ ms.custom:
 # Use @powerpages within GitHub Copilot Chat for Visual Studio Code (preview)
 
 [!INCLUDE [cc-beta-prerelease-disclaimer](../includes/cc-beta-prerelease-disclaimer.md)]
+
+> [!IMPORTANT]
+> Use @powerpages within GitHub Copilot Chat for Visual Studio Code is deprecated and will be removed in a future release. The feature continues to work until it's removed. Learn more in [Important upcoming changes and deprecations in Power Pages](../important-changes-deprecations.md#add-ai-generated-code-using-copilot).
 
 The [GitHub Copilot Chat for Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot-chat) architecture enables Visual Studio Code (VS Code) extensions to integrate their tools seamlessly with the GitHub Copilot Chat experience. This integration is achieved by creating chat extensions that use the GitHub Copilot Chat extension API, adding a Chat participant to the VS Code environment.
 
