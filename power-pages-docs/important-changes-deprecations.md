@@ -4,7 +4,7 @@ description: Learn about the important changes, including deprecations, coming s
 author: shwetamurkute
 
 ms.topic: concept-article
-ms.date: 11/26/2026
+ms.date: 12/02/2026
 ai-usage: ai-assisted
 ms.subservice: 
 ms.author: bipuldeora
@@ -42,6 +42,14 @@ Users can continue to enter information manually and submit forms. Standard form
 ### What this change means for you
 
 The feature continues to work until it's removed. After removal, the Power Pages Copilot chat experience for generating and explaining site code is no longer available. To get AI coding assistance while you customize your site's HTML, JavaScript, CSS, and Liquid code, use the [Power Pages plugin for GitHub Copilot CLI](configure/create-code-site-using-claude-code.md).
+
+## Use @powerpages within GitHub Copilot chat for Visual Studio Code
+
+[Use @powerpages within GitHub Copilot chat for Visual Studio Code](configure/github-copilot-chat.md) is deprecated and will be removed in a future release.  This preview feature provides Power Pages specific code generation and explanation through GitHub Copilot chat in the Power Platform Tools extension for Visual Studio Code.
+
+### What this change means for you
+
+The feature continues to work until it's removed. After removal, you can no longer use the `@powerpages` within GitHub Copilot chat for Visual Studio Code.
 
 ## Copresence in Visual Studio Code for the Web
 
