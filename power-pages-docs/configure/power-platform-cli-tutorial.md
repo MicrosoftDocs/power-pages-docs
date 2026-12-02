@@ -4,7 +4,7 @@ description: This page provides a walk-through with examples for how to use Powe
 author: neerajnandwana-msft
 ms.topic: tutorial
 ms.custom: 
-ms.date: 07/20/2026
+ms.date: 12/02/2026
 ms.subservice: 
 ms.author: nenandw
 ms.reviewer: smurkute
@@ -19,7 +19,7 @@ In this tutorial, you learn how to begin using the Microsoft Power Platform CLI 
 
 > [!NOTE] 
 > - This tutorial focuses on the required Microsoft Power Platform CLI commands for Power Pages use. For more information about commands used in Power Platform CLI, read [Common commands](/power-platform/developer/cli/introduction#common-commands).
-> - Starting with the Power Platform CLI version 1.27, the `pac paportal` command is changed to `pac pages`. `paportal` continues to work, but we recommend using `powerpages` going forward. 
+> - Starting with the Power Platform CLI version 1.32, the `pac powerpages` command is changed to `pac pages`. With version 1.27, the `pac paportal` command was changed to `pac powerpages`. Both `powerpages` and `paportal` continue to work, but we recommend using `pages` going forward. 
 
 ## Download and install Visual Studio Code
 
@@ -74,7 +74,7 @@ previous step.
 :::image type="content" source="media/power-apps-cli/paportal-download.png" alt-text="Text used by screen readers.":::
 
 > [!NOTE]
-> - Use **modelVersion** `1` or `2` to indicate if the site data to be uploaded will use the the standard (1) or [enhanced data model](../admin/enhanced-data-model.md) (2).
+> - Use **modelVersion** `1` or `2` to indicate if the site data to be downloaded uses the standard (1) or [enhanced data model](../admin/enhanced-data-model.md) (2).
 > - Run `pac pages list -v` command to view which data model is used for your site. For more details, see [enhanced data model](../admin/enhanced-data-model.md#determine-whether-your-site-uses-the-standard-or-enhanced-data-model).
 
 ## Step 4. Change website content
