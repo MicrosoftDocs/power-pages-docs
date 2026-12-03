@@ -4,7 +4,7 @@ description: Learn how to set up Power BI integration with your website. View an
 author: neerajnandwana-msft
 
 ms.topic: how-to
-ms.date: 04/28/2026
+ms.date: 12/03/2026
 ms.subservice:
 ms.author: nenandw
 ms.reviewer: smurkute
@@ -80,7 +80,8 @@ Enabling the Power BI Embedded service allows you to embed dashboards and report
 **Prerequisites**: Before enabling the Power BI Embedded service, ensure that you created your dashboards and reports in the new workspace in Power BI. After creating the workspace, provide admin access to the global administrator (by directly adding global administrator user to the workspace instead of via group membership) so the workspaces are displayed in the Power Platform admin center. For more information on creating new workspaces and adding access to them, see [Create the new workspaces in Power BI](/power-bi/service-create-the-new-workspaces).
 
 > [!NOTE]
-> Ensure that Power BI visualization is enabled for the *powerbi* Liquid tag to work.
+> - Ensure that Power BI visualization is enabled for the *powerbi* Liquid tag to work.
+> - Power Pages supports Power BI Embed Token v2, enabling advanced embedding scenarios such as paginated reports.
 
 **To enable Power BI Embedded service:**
 
@@ -247,10 +248,6 @@ When you render a Power BI report on a webpage, you might see one of the followi
   - [Row-level security](/power-bi/admin/service-admin-rls) in Power BI is enabled, but roles aren't passed in the [Power BI component configuration](../getting-started/add-power-bi.md) (Advanced settings), or in the *roles* parameter in the [powerbi liquid tag](../configure/liquid/dataverse-liquid-tags.md#powerbi).
   - **Embed content in apps** in Power BI [Developer Settings](/fabric/admin/service-admin-portal-developer) isn't enabled.
   
-- *Couldn't load the model schema associated with this report. Make sure you have a connection to the server, and try again.*
-
-  Power Pages uses version 1 of the [Generate token API](/rest/api/power-bi/embed-token/generate-token). If any embedded item requires version 2 of the [Generate token API](/rest/api/power-bi/embed-token/generate-token), you see this error.
-
 ## Privacy notice  
 
 [!INCLUDE[cc_privacy_powerbi_tiles_dashboards](../includes/cc-privacy-powerbi-tiles-dashboards.md)]

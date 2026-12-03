@@ -4,7 +4,7 @@ description: Learn how to add a Power BI component to your Power Pages site.
 author: neerajnandwana-msft
 ms.topic: how-to
 ms.custom: 
-ms.date: 10/08/2022
+ms.date: 12/03/2026
 ms.subservice:
 ms.author: nenandw 
 ms.reviewer: smurkute
@@ -107,8 +107,11 @@ The following list explains Power BI access types in brief and lists access type
 - If you make a change in the Power Pages section of the Power Platform admin center, you must reload the design studio if you already have it open.
 - Adding users to Power BI dashboards and reports may take a while to reflect in the design studio.
 - Power BI dashboards and reports connected to a shared dataset present on a different workspace aren't supported.
-- Paginated Power BI reports aren't supported.
-- If you're using Power BI **Embed for your customers** access type to provide reports and dashboards for your customers, refer to the [powerbi-client JavaScript library](../configure/add-powerbi-report.md#how-to-use-powerbi-client-javascript-library-in-power-pages) for advanced customizations. 
+- If you're using Power BI **Embed for your customers** access type to provide reports and dashboards for your customers, refer to the [powerbi-client JavaScript library](../configure/add-powerbi-report.md#how-to-use-powerbi-client-javascript-library-in-power-pages) for advanced customizations.
+  
+> [!NOTE]
+> Saving and restoring user-specific report views, including personalized visuals, requires a custom implementation that uses the Power BI JavaScript bookmark APIs and storage for each user's captured state. For more information, see [Report bookmarks](/javascript/api/overview/powerbi/report-bookmarks) and the [Capture report views showcase](/javascript/api/overview/powerbi/showcase-bookmarks).
+    
 - If you're using the Power BI **Embed for your organization** access type and want to hide the filter pane, refer to [hide filter pane in reading mode](/power-bi/create-reports/power-bi-report-filter?tabs=powerbi-desktop#hide-the-filters-pane-in-reading-mode) in the Power BI documentation.  
 
 ### Power BI performance and optimization considerations
