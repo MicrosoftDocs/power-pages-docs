@@ -5,7 +5,7 @@ author: neerajnandwana-msft
 
 ms.topic: how-to
 ms.custom: 
-ms.date: 03/30/2023
+ms.date: 12/03/2026
 ms.subservice: 
 ms.author: nenandw
 ms.reviewer: smurkute
@@ -25,7 +25,6 @@ If you're adding a Power BI report or dashboard created in the new workspace of 
 > [!NOTE]
 > - If you have specified Microsoft Entra ID as the authentication type in powerbi Liquid tag, you must share it with the required users before adding the secure Power BI report or dashboard to a web page in portal. More information: [Share Power BI workspace](/power-bi/service-how-to-collaborate-distribute-dashboards-reports#collaborate-with-coworkers-in-an-app-workspace) and [Share Power BI dashboard and report](/power-bi/service-share-dashboards).
 > - **powerbiembedded** supports Power BI dashboards and reports that connect to Azure Analysis Services. You can also use "customdata" property in liquid code to pass value for [CustomData](/dax/customdata-function-dax) property.
-> - Paginated Power BI reports are not supported.
 
 For example: 
 
