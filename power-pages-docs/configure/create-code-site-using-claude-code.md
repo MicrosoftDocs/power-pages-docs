@@ -1,9 +1,9 @@
 ---
 title: Get started with the Power Pages plugin for GitHub Copilot CLI and Claude Code
-description: Use the Power Pages plugin for GitHub Copilot CLI and Claude Code to build, secure, and deploy SPA sites with AI. Get started with templates today.
+description: Use the Power Pages plugin for GitHub Copilot CLI and Claude Code to build, secure, and deploy SPA and non-SPA sites with AI. Get started with templates today.
 author: neerajnandwana-msft
 ms.topic: tutorial
-ms.date: 10/13/2026
+ms.date: 12/04/2026
 ai-usage: ai-assisted
 ms.author: nenandw
 ms.reviewer: smurkute
@@ -19,6 +19,8 @@ contributors:
 The Power Pages plugin for [GitHub Copilot CLI](https://github.com/features/copilot/cli/) and [Claude Code](https://claude.ai/code) provides an AI-assisted workflow for creating, deploying, and managing modern [*single-page application (SPA)*](/power-pages/configure/create-code-sites) sites on Power Pages. Instead of manually scaffolding projects, writing boilerplate API code, and configuring permissions, describe what you want in natural language, and the plugin handles the implementation.
 
 The plugin supports the full site development lifecycle through conversational skills. Create a site from a curated SPA template or scaffold it from scratch, then customize it, set up Dataverse data models, and configure authentication. Template creation is available in both GitHub Copilot CLI and Claude Code through `/create-site`.
+
+The plugin also supports creating and editing non-SPA sites that use web templates and Liquid, in preview. For more information, see [Create and edit non-SPA sites (preview)](#create-and-edit-non-spa-sites-preview).
 
 > [!IMPORTANT]
 > - A generative AI coding agent, such as GitHub Copilot CLI or Claude Code, uses this plugin's skills and workflows to complete Power Pages-specific tasks.
@@ -117,8 +119,9 @@ The plugin provides skills that cover the full lifecycle of a Power Pages site. 
 
 | Skill | Command | What it does |
 |---|---|---|
-| Create site | `/create-site` | Creates and activates a site from a curated SPA template, or scaffolds a site from scratch, applies your design direction, and builds pages and components |
-| Deploy site | `/deploy-site` | Builds the project and uploads it to Power Pages by using PAC CLI |
+| Create site | `/create-site` | Creates a site from a curated SPA or non-SPA template, or scaffolds an SPA site from scratch, applies your design direction, and builds pages and components |
+| Edit non-SPA site (preview) | `/edit-site` | Plans and applies local changes to a non-SPA site downloaded by PAC CLI, including webpages, navigation, content snippets, web templates, page templates, web files, and styling |
+| Deploy site | `/deploy-site` | Uploads the site to Power Pages by using PAC CLI. For SPA sites, builds the project before upload |
 | Activate site | `/activate-site` | Provisions a website record and assigns a public URL |
 | Set up data model | `/setup-datamodel` | Creates Dataverse tables, columns, and relationships |
 | Add sample data (optional) | `/add-sample-data` | Populates Dataverse tables with realistic test records |
@@ -173,16 +176,20 @@ A common end-to-end workflow follows this sequence:
 > - If you're not sure which approach to use for each feature, run `/integrate-backend` instead of steps 4 through 10 individually. It analyzes your prototype, determines whether each feature needs Web API, Server Logic, or a cloud flow, and orchestrates the skills in the correct order.
 > - To add AI-generated search and record summaries, run `/add-ai-webapi` after `/integrate-webapi`. It reuses the table permissions and site settings that `/integrate-webapi` configures, so run it once your Web API integration is in place.
 > - To add languages to your SPA UI, run `/add-localization` before final deployment. You can also add languages to an existing localized site or repair its localization configuration.
+> - For sites that use web templates and Liquid, use `/create-site`, `/edit-site`, `/deploy-site`, and `/test-site`. For more information, see [Create and edit non-SPA sites (preview)](#create-and-edit-non-spa-sites-preview).
 
 ## Build your Power Pages site
 
 This walkthrough covers the full lifecycle of building a Power Pages site with the plugin, from scaffolding through deployment. Each step describes what you say and what the plugin does in response.
 
+> [!TIP]
+> For hands-on practice, try the self-paced [Power Pages lab guides](https://aka.ms/power-pages-labs). The agentic site authoring guide walks you through building, integrating, securing, and promoting an SPA site with the plugin.
+
 ### Step 1: Create your site
 
 Describe the site you want in natural language: what it's for, what pages it needs, and any design preferences like color scheme, layout style, or fonts. Run `/create-site` or just describe your site and the plugin recognizes the intent.
 
-The plugin checks the latest released template catalog and suggests templates that match your requirements. You can preview matching templates, browse all available SPA templates, or choose **Start from scratch**.
+The plugin checks the latest released template catalog and suggests templates that match your requirements. You can preview matching templates, browse all available templates, or choose **Start from scratch**. The template browser labels each template as **SPA** or **Non-SPA**. This step describes SPA sites. To create a site that uses web templates and Liquid, see [Create a non-SPA site from a template](#create-a-non-spa-site-from-a-template).
 
 #### Create a site from a template
 
@@ -204,7 +211,7 @@ The plugin guides you through the following steps:
 1. Shows the live URL and local project path, then asks whether you want to customize the project. Review the proposed customization plan before approving changes. Local customizations aren't automatically redeployed; run `/deploy-site` when you're ready to publish them.
 
 > [!NOTE]
-> The current [released template catalog](https://github.com/microsoft/power-pages-samples/releases/latest) includes **311 Portal**, a React SPA for citizen service requests, request tracking, city service maps, knowledge articles, and 311 contact flows. It requires English (Dataverse language ID `1033`) in the target environment. Template availability and framework variants can change with new releases. The template gallery currently shows only SPA templates, not traditional Power Pages templates.
+> The current [released template catalog](https://github.com/microsoft/power-pages-samples/releases/latest) includes **311 Portal**, a React SPA for citizen service requests, request tracking, city service maps, knowledge articles, and 311 contact flows. It requires English (Dataverse language ID `1033`) in the target environment. Template availability and framework variants can change with new releases. Templates labeled **Non-SPA** create sites that use web templates and Liquid.
 
 > [!IMPORTANT]
 > Template installation changes your environment. Review the target environment and unmanaged supporting solutions before approving installation. If a supporting solution is already installed at the same or a newer version, the plugin skips its import and reuses it for the new site. If the template contains a newer solution version, the plugin asks for confirmation before updating it.
@@ -476,6 +483,76 @@ After you complete the skills, verify your Power Pages site works correctly.
 1. Preview your site on desktop by using the **Preview** option.
 1. Test the functionality.
 
+## Create and edit non-SPA sites (preview)
+
+The plugin can also create and edit Power Pages sites that use web templates and Liquid, also known as non-SPA sites. Describe the change you want, and the plugin helps you build pages, update content and templates, and customize styling. It works with the site structure and components you already use, such as native forms, lists, content snippets, and data connections, without converting your site to an SPA. Makers can continue to work on the same site in design studio.
+
+### Prerequisites for non-SPA sites
+
+In addition to the general [prerequisites](#prerequisites), you need:
+
+- Power Pages plugin version 3.0.0 or later. If you already installed the plugin, update it. In GitHub Copilot CLI, run the following command. In Claude Code, use the `/plugin` command.
+
+  ```bash
+  copilot plugin update power-pages@power-platform-skills
+  ```
+
+- To create a new non-SPA site, you need an environment where **Switch to enhanced data model** is turned on. New non-SPA sites use the [enhanced data model](../admin/enhanced-data-model.md) with Bootstrap version 5. Ask an environment administrator to verify this setting. The plugin doesn't change this shared environment setting for you.
+
+### Create a non-SPA site from a template
+
+Run `/create-site` and ask for a site that uses web templates and Liquid, or choose a supported template labeled **Non-SPA**. For example:
+
+```text
+/create-site Create a Power Pages site using web templates and Liquid (non-SPA) for community program registration.
+Use a supported Power Pages template, then help me customize the home page with our branding and a clear path to registration.
+```
+
+The plugin guides you through the following steps:
+
+1. Asks you to choose a supported template labeled **Non-SPA**.
+1. Asks you to confirm the target environment, site name, language, subdomain, and download folder.
+1. Asks you to review and approve the plan before it creates a website in your environment.
+1. Downloads the site by using PAC CLI, verifies the website identity and Bootstrap files, and saves the original files in Git.
+1. Offers to continue with local customization. You can also keep the template unchanged.
+
+The template is a starting point, not a fixed design. Customize page layouts and branding while you reuse the native forms, lists, content snippets, and data connections your site needs.
+
+### Edit an existing non-SPA site
+
+Use `/edit-site` to change a non-SPA site that you downloaded by using PAC CLI, including sites created in design studio.
+
+1. Download the site content by using [`pac pages download`](/power-platform/developer/cli/reference/pages#pac-pages-download). Specify the site's data model with `--modelVersion`: `1` for the standard data model or `2` for the enhanced data model.
+
+   ```powershell
+   pac pages download --path <Download folder> --webSiteId <Website ID> --modelVersion 2
+   ```
+
+1. Open the downloaded site folder in GitHub Copilot CLI or Claude Code.
+1. Run `/edit-site` and describe the change. For example:
+
+   ```text
+   /edit-site Add an FAQ page to this downloaded Power Pages site and include it in the navigation.
+   Use the site's existing language and visual style. Ask me to confirm any policy details you need.
+   ```
+
+The plugin checks the relevant pages, templates, files, and references. For changes across multiple pages or components, it opens one customization plan in your browser that describes what will change and what will stay unchanged. Smaller requests use a focused workflow. The plugin can:
+
+- Add and update webpages, routes, page template assignments, and navigation. New pages are added to navigation unless you ask the plugin not to add them.
+- Update content in your site's languages and edit content snippets, web templates, page templates, and site markers.
+- Add and update web files, such as images, CSS, JavaScript, and fonts, and customize Bootstrap-aware styling.
+
+The plugin stores the approved customization plan and its progress under `docs/edit-site/`, so you can resume the work later. Local edits don't update the live site until you deploy them.
+
+> [!NOTE]
+> You can edit downloaded sites that use either the standard or enhanced data model. The editing workflow doesn't change your data model, replace Bootstrap, or convert your site to an SPA.
+
+### Deploy and test a non-SPA site
+
+Review your local file changes and any limitations the plugin reports. When you're ready, run `/deploy-site` and approve the upload. For non-SPA sites, the plugin uses [`pac pages upload`](/power-platform/developer/cli/reference/pages#pac-pages-upload). It confirms the target environment and website identity, and specifies the data model. It doesn't run an SPA build or use `pac pages upload-code-site`.
+
+The plugin's local checks verify files and references, not how the site looks or behaves. After you deploy to a test environment, review the site in your browser and in design studio. Run `/test-site` to test the deployed site.
+
 ## Promote your site across environments
 
 After your site works in your development environment, use the application lifecycle management (ALM) skills to promote it to test and production environments. The plugin packages your site as a [Power Platform solution](/power-platform/alm/solution-concepts-alm), identifies values that vary across environments, and deploys the solution through [Power Platform Pipelines](/power-platform/alm/pipelines) or through manual export and import.
@@ -672,3 +749,4 @@ If a skill fails partway through, you don't need to start over. Each skill runs 
 - [PAC CLI pages command reference](power-platform-cli.md)
 - [GitHub Copilot CLI](https://github.com/features/copilot/cli/)
 - [Claude Code](https://claude.ai/code)
+- [Power Pages lab guides](https://aka.ms/power-pages-labs)
