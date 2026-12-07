@@ -5,7 +5,7 @@ description: Learn how to create and manage server logic in Power Pages, includi
 author: shwetamurkute
 ms.author: nabha
 ms.reviewer: smurkute
-ms.date: 08/03/2026
+ms.date: 12/07/2026
 ms.topic: concept-article
 ---
 
@@ -107,12 +107,12 @@ shell.safeAjax({
 
 ```javascript
 {
-  "RequestId": "811b363e-36d2-4213-9f44-a73bf7550ce8",
-  "Success": true,
-  "Data": "Sample data",
-  "ExecutionTime": 9256.331,
-  "ServerLogicName": "serverlogicname",
-  "Error": null
+  "requestId": "811b363e-36d2-4213-9f44-a73bf7550ce8",
+  "success": true,
+  "data": "Sample data",
+  "executionTime": 9256.331,
+  "serverLogicName": "serverlogicname",
+  "error": null
 }
 ```
 
