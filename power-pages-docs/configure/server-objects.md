@@ -5,7 +5,7 @@ description: Learn how to use built-in server objects like Logger, HttpClient, a
 author: nageshbhat-msft
 ms.author: nabha
 ms.reviewer: smurkute
-ms.date: 11/23/2026
+ms.date: 12/07/2026
 ms.topic: reference
 ---
 
@@ -147,6 +147,7 @@ Use the `Server.Connector.Dataverse` object to perform CRUD operations on Datave
 
 > [!NOTE]
 >- When you refer to Dataverse tables in your code, use the [EntitySetName](/power-apps/developer/data-platform/entity-metadata#table-names). For example, to access the `account` table, use the EntitySetName `accounts`.
+>- Accessing Dataverse tables through `Server.Connector.Dataverse` doesn't require separate table-level site settings. Users can query records that they have permission to read through the site's table permissions and associated web roles.
 
 
 
@@ -243,6 +244,9 @@ Server.Connector.Dataverse.InvokeCustomApi("post", "accounts(00000000-0000-0000-
 ```
 
 Invoke an unbound action:
+
+> [!IMPORTANT]
+>- Unbound custom APIs aren't associated with a Dataverse table. Any user who has permission to invoke the server logic can call an unbound custom API exposed through that server logic.
 
 ```javascript
 Server.Connector.Dataverse.InvokeCustomApi("post", "new_Action", "{ \"parameter1\": \"value1\" }");
