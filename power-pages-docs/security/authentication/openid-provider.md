@@ -1,7 +1,7 @@
 ---
 title: Set up an OpenID Connect provider
 description: Learn how to set up an OpenID Connect provider for use with sites you create with Microsoft Power Pages.
-ms.date: 11/27/2026
+ms.date: 12/04/2026
 ms.topic: how-to
 ai-usage: ai-assisted
 author: shwetamurkute
@@ -136,6 +136,18 @@ The additional settings give you finer control over how users authenticate with 
   fieldName = userinfo.claimName
 
   If UseUserInfoEndpointforClaims isn't enabled, mappings that use the `userinfo.` prefix are ignored.
+
+- **Email claim identifier**: Specify the claim that Power Pages uses to resolve a user's email address during external sign-in, including registration and contact matching by email.
+
+  Create a [site setting](../../configure/configure-site-settings.md) named `Authentication/{Provider}/{ProviderName}/EmailClaimIdentifier`. For OpenID Connect, replace `{Provider}` with `OpenIdConnect`. Replace `{ProviderName}` with the internal provider name from an existing site setting, such as `Authentication/OpenIdConnect/OpenId_1/ClientId`, using the same capitalization. This name might differ from the display name on the sign-in page.
+
+  Set the value to the email claim's name or claim type URI, not an email address. For example, set `Authentication/OpenIdConnect/OpenId_1/EmailClaimIdentifier` to `custom_email` to read the `custom_email` claim from the external identity.
+
+  To read the email from the UserInfo endpoint instead, prefix the field name with `userinfo.`, such as `userinfo.custom_email`. Set `Authentication/OpenIdConnect/{ProviderName}/UseUserInfoEndpointforClaims` to `true`, and configure the UserInfo endpoint as described earlier in this section. The identity provider must return an access token that Power Pages can use to call the endpoint.
+
+  If this setting isn't configured or the specified claim or UserInfo field isn't found, Power Pages checks the standard email-address claim, `email`, `emails`, and `upn`, in that order. A missing configured claim or UserInfo field generates a warning. If the authentication middleware already supplies an email address, Power Pages uses that address before consulting this setting.
+
+  For token-based registration and login claims mapping to `emailaddress1`, the claim specified by `EmailClaimIdentifier` takes precedence over the mapped claim when it's present. This setting doesn't enable **Contact mapping with email**; configure that option separately if needed.
 
 - **Nonce lifetime**: Enter the lifetime of the nonce value, in minutes. The default value is 10 minutes.
 

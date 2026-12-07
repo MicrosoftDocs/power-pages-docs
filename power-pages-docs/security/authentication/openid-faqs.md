@@ -1,7 +1,7 @@
 ---
 title: FAQs about using OpenID Connect in Power Pages
 description: Get answers to frequently asked questions about using OpenID Connect providers for authentication on sites you create with Microsoft Power Pages.
-ms.date: 11/27/2026
+ms.date: 12/07/2026
 ms.topic: faq
 ai-usage: ai-assisted
 author: shwetamurkute
@@ -51,7 +51,7 @@ The username field in a contact record and an external identity record shows the
 
 How the site matches an existing contact depends on the **Contact mapping with email** (`AllowContactMappingWithEmail`) setting:
 
-- If `AllowContactMappingWithEmail` is on, the site matches the contact by **Primary Email Address** using the `email`, `emails`, or `upn` claim.
+- If `AllowContactMappingWithEmail` is on, the site matches the contact by **Primary Email Address** using the resolved email address. You can specify a custom email claim with the `EmailClaimIdentifier` site setting. Learn [how Power Pages determines the email claim](#does-power-pages-require-a-specific-claim-in-an-id-token).
 - If `AllowContactMappingWithEmail` is off, the site matches the contact by **Username** using the user identifier claim (`sub` or `oid`).
 
 
@@ -65,13 +65,15 @@ Power Pages doesn't support the single sign-out technique for OpenID Connect&nda
 
 ## Does Power Pages require a specific claim in an ID token?
 
-Power Pages requires a claim that represents the user's email address in the ID token. This claim must be named `email`, `emails`, or `upn`. These claims are processed in the following order to set as the *Primary Email Address* of the contact record in Dataverse:
+Power Pages requires a claim that represents the user's email address. By default, Power Pages reads the following claims from the ID token, in this order, to set the contact's **Primary Email Address** in Dataverse:
 
-1. email
-1. emails
-1. upn
+1. `email`
+2. `emails`
+3. `upn`
 
-When in use, "emailclaimsmapping" is also used to search for an existing contact (Primary Email Address field in Dataverse).
+If the [Email claim identifier](openid-provider.md#additional-settings-in-power-pages) site setting is configured, Power Pages uses the specified claim for the user's email address.
+
+Power Pages also uses the resolved email address to search for an existing contact when **Contact mapping with email** is enabled. For fallback behavior, precedence rules, and UserInfo configuration, see **Email claim identifier** in [Additional settings in Power Pages](openid-provider.md#additional-settings-in-power-pages).
 
 ## Can I get access to tokens (ID or access) using JavaScript?
 
