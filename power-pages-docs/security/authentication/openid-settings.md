@@ -1,7 +1,7 @@
 ---
 title: Set up an OpenID Connect provider with Microsoft Entra ID
 description: Learn how to set up an OpenID Connect identity provider with Microsoft Entra ID use with sites you create with Microsoft Power Pages.
-ms.date: 09/21/2026
+ms.date: 10/08/2026
 ms.topic: how-to
 author: shwetamurkute
 ms.author: bipuldeora
@@ -149,6 +149,9 @@ The additional settings give you finer control over how users authenticate with 
      - If `AllowContactMappingWithEmail` is on, the site matches the contact by **Primary Email Address** using the `email`, `emails`, or `upn` claim.
      - If `AllowContactMappingWithEmail` is off, the site matches the contact by **Username** using the user identifier claim (`sub` or `oid`).
 
+> [!IMPORTANT]
+> Turn on **Contact mapping with email** only during a migration from another identity provider when existing contact records must be matched by email. After migration, turn it off and use a stable user identifier because email addresses can change or be reassigned.
+
 > [!Note]
 > The *UI_Locales* request parameter is sent automatically in the authentication request and is set to the language selected on the portal.
 
@@ -176,4 +179,5 @@ You also need to set **Issuer filter** in your provider's [additional settings](
 
 ### See also
 
-[OpenID Connect FAQs](openid-faqs.md)
+- [OpenID Connect FAQs](openid-faqs.md)
+- [Troubleshoot OpenID Connect issues in Power Pages](openid-troubleshoot.md)

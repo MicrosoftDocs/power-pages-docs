@@ -160,6 +160,9 @@ The additional settings give you finer control over how users authenticate with 
   - **On**: Associates a unique contact record with a matching email address and automatically assigns the external identity provider to the contact after the user successfully signs in.
   - **Off**
 
+  > [!IMPORTANT]
+  > Turn on this setting only during a migration from another identity provider when existing contact records must be matched by email. After migration, turn it off and use a stable user identifier because email addresses can change or be reassigned.
+
 > [!NOTE]
 > The *UI_Locales* request parameter is sent automatically in the authentication request and is set to the language selected on the portal.
 
@@ -183,9 +186,12 @@ For a provider already configured to use the authorization code flow, setting `P
 | `Authentication/OpenIdConnect/{ProviderName}/PKCE/CookieSameSite` | `None`, `Lax`, or `Strict` | `None` | Sets the `SameSite` attribute of the PKCE cookie. |
 | `Authentication/OpenIdConnect/{ProviderName}/PKCE/CookieExpireSeconds` | A positive integer, in seconds. | `600` (10 minutes) | Sets how long the PKCE cookie remains valid while the user completes authentication. Values of zero or less use the default of 600 seconds. |
 
-## Other authorization parameters
 
-Use the following authorization parameters, but don't set them within the OpenID Connect provider in Power Pages:
+## Customize authentication parameters
+
+Use the Portal Management app to create the site settings in this section. Dynamic per-request values require a customization that passes the values to the ExternalLogin endpoint.
+
+- **Name identifier claim type**: Specifies the claim that Power Pages uses as the stable identifier for the external identity. Create a [site setting](../../configure/configure-site-settings.md) named **Authentication/OpenIdConnect/{ProviderName}/NameIdentifierClaimType** and set it to the exact name of a unique, stable claim that the identity provider returns, such as `sub`.
 
 - **acr_values**: The `acr_values` parameter lets identity providers enforce security assurance levels like multifactor authentication (MFA). It lets the app indicate the required authentication level.
 
@@ -273,11 +279,12 @@ Before you configure Power Pages, verify that the identity provider supports `pr
 
 1. Restart the site in the [Power Platform admin center](../../admin/admin-overview.md) so that Power Pages loads the certificate.
 
-If telemetry reports that the certificate wasn't found or loaded at startup, verify that the `kid` value matches the thumbprint of the uploaded custom certificate, the certificate includes its private key, and all site settings use the same provider name.
+If authentication fails after you configure `private_key_jwt`, verify that the `kid` value matches the thumbprint of the uploaded custom certificate, the certificate includes its private key, and all site settings use the same provider name.
 
 
 ### See also
 
-[Set up Microsoft Entra External ID with Power Pages](entra-external-id.md)  
-[Set up an OpenID Connect provider with Microsoft Entra ID](openid-settings.md)  
-[OpenID Connect FAQs](openid-faqs.md)
+- [Set up Microsoft Entra External ID with Power Pages](entra-external-id.md)
+- [Set up an OpenID Connect provider with Microsoft Entra ID](openid-settings.md)
+- [OpenID Connect FAQs](openid-faqs.md)
+- [Troubleshoot OpenID Connect issues in Power Pages](openid-troubleshoot.md)

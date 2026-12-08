@@ -1,7 +1,7 @@
 ---
 title: Set up an OpenID Connect provider with Azure AD B2C 
 description: Learn how to set up an OpenID Connect identity provider with Azure Active Directory B2C for use with sites you create with Microsoft Power Pages.
-ms.date: 11/15/2024
+ms.date: 10/08/2026
 ms.topic: how-to
 author: DanaMartens
 ms.author: bipuldeora
@@ -149,6 +149,9 @@ The additional settings give you finer control over how users authenticate with 
   - **On**: Associates a unique contact record with a matching email address and automatically assigns the external identity provider to the contact after the user successfully signs in.
   - **Off**: Contact record is not matched with an identity provider. This is the default option for this setting.
 
+  > [!IMPORTANT]
+  > Turn on this setting only during a migration from another identity provider when existing contact records must be matched by email. After migration, turn it off and use a stable user identifier because email addresses can change or be reassigned.
+
 - **Registration enabled**: This setting controls whether users can register on your site.
 
   - **On**: Displays a sign-up page where users can create an account on your site.
@@ -156,5 +159,6 @@ The additional settings give you finer control over how users authenticate with 
 
 ### See also
 
-[Set up site authentication](configure-site.md)  
-[Migrate identity providers to Azure AD B2C](/power-apps/maker/portals/configure/migrate-identity-providers)
+- [Set up site authentication](configure-site.md)
+- [Migrate identity providers to Azure AD B2C](/power-apps/maker/portals/configure/migrate-identity-providers)
+- [Troubleshoot OpenID Connect issues in Power Pages](openid-troubleshoot.md)
