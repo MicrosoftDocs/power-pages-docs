@@ -54,6 +54,7 @@ How the site matches an existing contact depends on the **Contact mapping with e
 - If `AllowContactMappingWithEmail` is on, the site matches the contact by **Primary Email Address** using the resolved email address. You can specify a custom email claim with the `EmailClaimIdentifier` site setting. Learn [how Power Pages determines the email claim](#does-power-pages-require-a-specific-claim-in-an-id-token).
 - If `AllowContactMappingWithEmail` is off, the site matches the contact by **Username** using the user identifier claim (`sub` or `oid`).
 
+Turn on `AllowContactMappingWithEmail` only during a migration from another identity provider when you need to match existing contact records by email. After migration, turn it off and use a stable user identifier because email addresses can change or be reassigned.
 
 ## Does Power Pages support signing out from OpenID Connect&ndash;based providers?
 
@@ -85,4 +86,5 @@ Power Pages supports any identity provider that conforms to the standard [OpenID
 
 ### See also
 
-[Set up an OpenID Connect provider](openid-provider.md)
+- [Set up an OpenID Connect provider](openid-provider.md)
+- [Troubleshoot OpenID Connect issues in Power Pages](openid-troubleshoot.md)

@@ -794,6 +794,14 @@
               href: security/authentication/entra-external-id.md
             - name: OpenID Connect FAQs
               href: security/authentication/openid-faqs.md
+            - name: Troubleshoot OpenID Connect issues
+              items:
+                - name: Troubleshoot issues when sign-in fails before authentication starts
+                  href: security/authentication/openid-troubleshoot.md
+                - name: Troubleshoot issues when authentication fails at the identity provider
+                  href: security/authentication/openid-troubleshoot-idp.md
+                - name: Troubleshoot issues when sign-in fails after successful authentication
+                  href: security/authentication/openid-troubleshoot-successful-auth.md
         - name: SAML 2.0
           items:
             - name: Set up a SAML 2.0 provider
